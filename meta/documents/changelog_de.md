@@ -1,5 +1,11 @@
 # Release Notes für IO
 
+## Unveröffentlicht
+
+### Behoben
+
+- Es wurde ein Problem bei der Adressvalidierung für das Vereinigte Königreich behoben.
+
 ## v5.0.86 (2026-10-16) <a href="https://github.com/plentymarkets/plugin-io/compare/5.0.83...5.0.86" target="_blank" rel="noopener"><b>Übersicht aller Änderungen</b></a>
 
 ### Behoben

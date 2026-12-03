@@ -155,7 +155,7 @@ class ShippingCountry
      */
     public static function getAddressFormat($countryId)
     {
-        return match ($countryId) {
+        return match ((int) $countryId) {
             self::UNITED_KINGDOM => self::ADDRESS_FORMAT_EN,
             default => self::ADDRESS_FORMAT_DE,
         };
