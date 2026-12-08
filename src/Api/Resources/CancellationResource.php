@@ -41,6 +41,12 @@ class CancellationResource extends ApiResource
      */
     public function store(): Response
     {
+        // Honeypot check
+        $honeypot = $this->request->get('data')['username']['value'] ?? '';
+        if (is_string($honeypot) && strlen($honeypot)) {
+            return $this->response->create(true, ResponseCode::OK);
+        }
+
         try {
             $requestData = $this->request->all();
             $requestData['lang'] = Utils::getLang();
