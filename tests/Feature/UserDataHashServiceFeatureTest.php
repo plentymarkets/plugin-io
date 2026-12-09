@@ -85,4 +85,19 @@ class UserDataHashServiceFeatureTest extends TestCase
         $this->assertNotNull($foundHash);
         $this->assertEquals($hash, $foundHash);
     }
+
+    /** @test */
+    public function should_not_find_non_expiring_hash_with_another_hash_value()
+    {
+        $loginMail = $this->fake->email;
+        $loginPassword = $this->fake->password;
+
+        $this->createContact($loginMail, $loginPassword);
+        $this->performLogin($loginMail, $loginPassword);
+
+        // ttl 0 creates an entry without expiry date
+        $this->hashService->create(["mail" => $this->fake->email], UserDataHash::TYPE_CHANGE_MAIL, 0);
+
+        $this->assertNull($this->hashService->find('not-the-created-hash'));
+    }
 }
