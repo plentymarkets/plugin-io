@@ -7,6 +7,10 @@
 - Es wurde ein Problem bei der Adressvalidierung für das Vereinigte Königreich behoben.
 - Das Widerrufsformular prüft jetzt das Honeypot-Feld, sodass Spam-Anfragen nicht mehr verarbeitet werden.
 
+### Geändert
+
+- Die Route `io/cancellation` erfordert jetzt die ALTCHA-Nutzlast des Widerrufsformulars. Dafür wird plentyShop LTS (Ceres) in derselben Version benötigt.
+
 ## v5.0.86 (2026-10-16) <a href="https://github.com/plentymarkets/plugin-io/compare/5.0.83...5.0.86" target="_blank" rel="noopener"><b>Übersicht aller Änderungen</b></a>
 
 ### Behoben
