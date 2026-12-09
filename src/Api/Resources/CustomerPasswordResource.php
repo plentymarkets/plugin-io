@@ -47,7 +47,9 @@ class CustomerPasswordResource extends ApiResource
 
 		if(strlen($newPassword) && strlen($newPassword2) && $newPassword == $newPassword2 && $this->isValidPassword($newPassword))
 		{
-		    if (!strlen($hash))
+		    // A logged-in contact must always confirm the current password, "hash" is ignored for them.
+		    // Guests (password reset) are still identified by the hash.
+		    if ($this->customerService->getContactId() > 0 || !strlen($hash))
 		    {
 		        /** @var AuthenticationService $authService */
                 $authService = pluginApp(AuthenticationService::class);
