@@ -260,8 +260,7 @@ class UserDataHashService
 
     /**
      * An entry is valid if it never expires (empty expiresAt) or expires in the future.
-     * Checked here, after the contact, client and hash/type filters were applied, so an
-     * entry without expiry can never match a different contact or hash.
+     * Applied to the entries returned by the lookup query.
      *
      * @param UserDataHash $entry
      * @return bool
