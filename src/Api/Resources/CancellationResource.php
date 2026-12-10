@@ -47,6 +47,12 @@ class CancellationResource extends ApiResource
             return $this->response->create(true, ResponseCode::OK);
         }
 
+        // ALTCHA check: the payload is required here, its validity is verified when the request is submitted.
+        $altcha = $this->request->get('data')['altcha']['value'] ?? $this->request->get('altcha', '');
+        if (!is_string($altcha) || $altcha === '') {
+            return $this->response->create(false, ResponseCode::BAD_REQUEST);
+        }
+
         try {
             $requestData = $this->request->all();
             $requestData['lang'] = Utils::getLang();
