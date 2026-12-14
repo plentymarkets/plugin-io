@@ -6,6 +6,7 @@
 
 - Es wurde ein Problem bei der Adressvalidierung für das Vereinigte Königreich behoben.
 - Das Widerrufsformular prüft jetzt das Honeypot-Feld, sodass Spam-Anfragen nicht mehr verarbeitet werden.
+- Die Prüfung des Ablaufdatums gespeicherter Benutzerdaten-Hashes wird jetzt zusammen mit den übrigen Suchbedingungen angewendet.
 
 ### Geändert
 

@@ -62,15 +62,15 @@ class UserDataHashService
             ->where('contactId', '=', $contactId)
             ->where('plentyId', '=', $plentyId)
             ->where('hash', '=', $hash)
-            ->where('expiresAt', '>', date("Y-m-d H:i:s"))
-            ->orWhere('expiresAt', '=', '')
             ->get();
 
-        if (count($results)) {
-            /** @var UserDataHash $entry */
-            $entry = pluginApp(UserDataHash::class);
-            $entry->fillByAttributes(json_decode(json_encode($results[0]), true));
-            return $entry;
+        foreach ($results as $result) {
+            if ($this->isNotExpired($result)) {
+                /** @var UserDataHash $entry */
+                $entry = pluginApp(UserDataHash::class);
+                $entry->fillByAttributes(json_decode(json_encode($result), true));
+                return $entry;
+            }
         }
 
         return null;
@@ -101,14 +101,14 @@ class UserDataHashService
             ->where('contactId', '=', $contactId)
             ->where('plentyId', '=', $plentyId)
             ->where('type', '=', $type)
-            ->where('expiresAt', '>', date("Y-m-d H:i:s"))
-            ->orWhere('expiresAt', '=', '')
             ->get();
 
-        if (count($results)) {
-            /** @var UserDataHash $entry */
-            $entry = $results[0];
-            return $entry->hash;
+        foreach ($results as $result) {
+            if ($this->isNotExpired($result)) {
+                /** @var UserDataHash $entry */
+                $entry = $result;
+                return $entry->hash;
+            }
         }
 
         return null;
@@ -258,4 +258,17 @@ class UserDataHashService
         return $contactRepository->getContactId();
     }
 
+    /**
+     * An entry is valid if it never expires (empty expiresAt) or expires in the future.
+     * Applied to the entries returned by the lookup query.
+     *
+     * @param UserDataHash $entry
+     * @return bool
+     */
+    private function isNotExpired($entry): bool
+    {
+        $expiresAt = (string)$entry->expiresAt;
+
+        return $expiresAt === '' || $expiresAt > date("Y-m-d H:i:s");
+    }
 }

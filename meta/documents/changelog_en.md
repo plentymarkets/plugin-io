@@ -6,6 +6,7 @@
 
 - Fixed an issue with the address validation for the United Kingdom.
 - The cancellation form now checks the honeypot field, so spam submissions are no longer processed.
+- The expiry check for stored user data hashes is now applied together with the other lookup conditions.
 
 ### Changed
 
