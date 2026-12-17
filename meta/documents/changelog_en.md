@@ -1,16 +1,17 @@
 # Release Notes for IO
 
-## Unreleased
+## v5.0.87 (2026-12-17) <a href="https://github.com/plentymarkets/plugin-io/compare/5.0.86...5.0.87" target="_blank" rel="noopener"><b>Overview of all changes</b></a>
+
+### Changed
+
+- The `io/cancellation` route now requires the ALTCHA payload of the cancellation form. It needs plentyShop LTS (Ceres) of the same version.
 
 ### Fixed
 
 - Fixed an issue with the address validation for the United Kingdom.
 - The cancellation form now checks the honeypot field, so spam submissions are no longer processed.
 - The expiry check for stored user data hashes is now applied together with the other lookup conditions.
-
-### Changed
-
-- The `io/cancellation` route now requires the ALTCHA payload of the cancellation form. It needs plentyShop LTS (Ceres) of the same version.
+- If a template cannot be rendered, the routes `io/template` and `io/order/template` no longer expose internal details of the error, such as file paths or class names. The error is logged and the route returns an empty response with status code 500.
 
 ## v5.0.86 (2026-10-16) <a href="https://github.com/plentymarkets/plugin-io/compare/5.0.83...5.0.86" target="_blank" rel="noopener"><b>Overview of all changes</b></a>
 
