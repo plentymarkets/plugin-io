@@ -11,7 +11,6 @@
 - Es wurde ein Problem bei der Adressvalidierung für das Vereinigte Königreich behoben.
 - Das Widerrufsformular prüft jetzt das Honeypot-Feld, sodass Spam-Anfragen nicht mehr verarbeitet werden.
 - Die Prüfung des Ablaufdatums gespeicherter Benutzerdaten-Hashes wird jetzt zusammen mit den übrigen Suchbedingungen angewendet.
-- Kann eine Vorlage nicht gerendert werden, geben die Routen `io/template` und `io/order/template` keine internen Fehlerdetails mehr aus, z.B. Dateipfade oder Klassennamen. Der Fehler wird protokolliert und die Route gibt eine leere Antwort mit dem Statuscode 500 zurück.
 
 ## v5.0.86 (2026-10-16) <a href="https://github.com/plentymarkets/plugin-io/compare/5.0.83...5.0.86" target="_blank" rel="noopener"><b>Übersicht aller Änderungen</b></a>
 
