@@ -1,5 +1,11 @@
 # Release Notes for IO
 
+## Unreleased
+
+### Added
+
+- New setting "Require ALTCHA on registration" (tab "Registration", off by default). When it is active, the `io/customer` route requires a valid ALTCHA payload of the registration form. It needs plentyShop LTS (Ceres) of the same version.
+
 ## v5.0.87 (2026-12-17) <a href="https://github.com/plentymarkets/plugin-io/compare/5.0.86...5.0.87" target="_blank" rel="noopener"><b>Overview of all changes</b></a>
 
 ### Changed

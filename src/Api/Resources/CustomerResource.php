@@ -7,6 +7,8 @@ use IO\Api\ResponseCode;
 use IO\Services\CustomerService;
 use Plenty\Modules\Account\Contact\Models\Contact;
 use Plenty\Modules\Webshop\Events\ValidateVatNumber;
+use Plenty\Modules\Webshop\Storefront\Contracts\AltchaRepositoryContract;
+use Plenty\Plugin\ConfigRepository;
 use Plenty\Plugin\Events\Dispatcher;
 use Plenty\Plugin\Http\Request;
 use Plenty\Plugin\Http\Response;
@@ -50,6 +52,11 @@ class CustomerResource extends SessionResource
         // Honeypot check
         if (strlen($this->request->get('honeypot'))) {
             return $this->response->create(true, ResponseCode::OK);
+        }
+
+        if (!$this->isAltchaAccepted()) {
+            $this->response->error(0, 'Missing or invalid ALTCHA payload.');
+            return $this->response->create(null, ResponseCode::BAD_REQUEST);
         }
 
         $contactData = $this->request->get('contact', null);
@@ -98,6 +105,46 @@ class CustomerResource extends SessionResource
         }
 
         return $this->index();
+    }
+
+    /**
+     * With the setting "Require ALTCHA on registration" the ALTCHA payload of the registration form is mandatory
+     * and has to be valid. Without the setting the route behaves as before.
+     * @return bool
+     */
+    private function isAltchaAccepted(): bool
+    {
+        if (!$this->isAltchaRequired()) {
+            return true;
+        }
+
+        // The contract exists in the shop back end since December 2026. Without it the request is let through,
+        // like the shop back end does when it cannot reach the ALTCHA verification.
+        if (!interface_exists(AltchaRepositoryContract::class)) {
+            return true;
+        }
+
+        try {
+            /** @var AltchaRepositoryContract $altchaRepository */
+            $altchaRepository = pluginApp(AltchaRepositoryContract::class);
+
+            return $altchaRepository->validate($this->request->get('altcha', ''), true);
+        } catch (\Throwable $exception) {
+            // The payload is missing, malformed or not valid.
+            return false;
+        }
+    }
+
+    /**
+     * @return bool Whether the setting "Require ALTCHA on registration" is active.
+     */
+    private function isAltchaRequired(): bool
+    {
+        /** @var ConfigRepository $config */
+        $config = pluginApp(ConfigRepository::class);
+        $value = $config->get('IO.registration.require_altcha', 'false');
+
+        return $value === true || $value === 1 || $value === '1' || $value === 'true';
     }
 
     /**

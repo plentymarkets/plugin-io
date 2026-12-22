@@ -336,6 +336,19 @@
                     }
                 }
             }
+        },
+        "Config.RegistrationTab": {
+            "label": "Config.RegistrationTab",
+            "formFields": {
+                "registration.require_altcha": {
+                    "type": "checkBox",
+                    "required": false,
+                    "label": "Config.registrationRequireAltcha",
+                    "options": {
+                        "defaultValue": "false"
+                    }
+                }
+            }
         }
     }
 }
