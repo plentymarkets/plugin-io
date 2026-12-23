@@ -1,5 +1,11 @@
 # Release Notes für IO
 
+## Unreleased
+
+### Hinzugefügt
+
+- Neue Einstellung "ALTCHA bei der Registrierung verlangen" (Tab "Registrierung", standardmäßig aus). Ist sie aktiv, verlangt die Route `io/customer` eine gültige ALTCHA-Nutzlast des Registrierungsformulars. Dafür wird plentyShop LTS (Ceres) in derselben Version benötigt.
+
 ## v5.0.87 (2026-12-17) <a href="https://github.com/plentymarkets/plugin-io/compare/5.0.86...5.0.87" target="_blank" rel="noopener"><b>Übersicht aller Änderungen</b></a>
 
 ### Geändert
