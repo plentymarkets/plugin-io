@@ -118,16 +118,16 @@ class CustomerResource extends SessionResource
             return true;
         }
 
-        // The contract exists in the shop back end since December 2026. Without it the request is let through,
-        // like the shop back end does when it cannot reach the ALTCHA verification.
-        if (!interface_exists(AltchaRepositoryContract::class)) {
+        try {
+            /** @var AltchaRepositoryContract $altchaRepository */
+            $altchaRepository = pluginApp(AltchaRepositoryContract::class);
+        } catch (\Throwable $exception) {
+            // The shop back end does not have the ALTCHA verification yet (it exists since December 2026). The
+            // request is let through, like the shop back end does when it cannot reach the verification.
             return true;
         }
 
         try {
-            /** @var AltchaRepositoryContract $altchaRepository */
-            $altchaRepository = pluginApp(AltchaRepositoryContract::class);
-
             return $altchaRepository->validate($this->request->get('altcha', ''), true);
         } catch (\Throwable $exception) {
             // The payload is missing, malformed or not valid.
